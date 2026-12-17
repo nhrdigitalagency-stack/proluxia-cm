@@ -1,0 +1,6 @@
+{
+  "name": "Quintessentially",
+  "description": "The world's leading luxury lifestyle group — Private Membership, Global Concierge, Travel, Estates, Events, and Noted Editorial Journal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

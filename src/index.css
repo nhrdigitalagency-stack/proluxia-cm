@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Caslon Text", "Adobe Caslon Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-q-charcoal: #191919;
+  --color-q-modal: #1E1E1E;
+  --color-q-concrete: #F2F2F2;
+  --color-q-white: #FFFFFF;
+  --color-q-muted: #666666;
+  --color-q-border: #AFAFAF;
+  --color-q-gradient-end: #E5E5E5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #191919;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Quintessentially signature CTA hover fill animations */
+.q-btn-white-filled {
+  color: #191919;
+  border: 1px solid #F2F2F2;
+  background: linear-gradient(#F2F2F2, #F2F2F2 50%, #191919 50%, #191919);
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  border-radius: 22px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+}
+.q-btn-white-filled:hover {
+  background-position: 200% 90%;
+  color: #F2F2F2;
+}
+
+.q-btn-dark-cutout {
+  color: #F2F2F2;
+  border: 1px solid #F2F2F2;
+  background: linear-gradient(#191919, #191919 50%, #F2F2F2 50%, #F2F2F2);
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  border-radius: 22px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+}
+.q-btn-dark-cutout:hover {
+  background-position: 200% 90%;
+  color: #191919;
+}
+
+.q-btn-black-outline {
+  color: #191919;
+  border: 1px solid #191919;
+  background: linear-gradient(transparent, transparent 50%, #191919 50%, #191919);
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  border-radius: 20px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: all 0.2s ease-in-out;
+}
+.q-btn-black-outline:hover {
+  background-position: 200% 90%;
+  color: #F2F2F2;
+}
+
+.q-btn-submit-light {
+  background: linear-gradient(transparent, transparent 50%, #191919 50%, #191919);
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  height: 41px;
+  color: #191919;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 15px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid #AFAFAF;
+  padding: 0 40px;
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease-in-out;
+}
+.q-btn-submit-light:hover {
+  color: #F2F2F2;
+  background-position: 200% 90%;
+}
+
+.q-card-shadow {
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Hide scrollbars cleanly on horizontal carousels while preserving scroll */
+.q-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.q-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Desktop navigation underline sweep (right-to-left out, left-to-right in) */
+.q-nav-link {
+  position: relative;
+}
+.q-nav-link::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  top: calc(50% + 12px);
+  height: 1px;
+  width: 100%;
+  background: #F2F2F2;
+  transition: transform 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.q-nav-link:hover::after,
+.q-nav-link.q-nav-active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.q-login-link {
+  position: relative;
+}
+.q-login-link::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: #F2F2F2;
+  transition: transform 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: right;
+}
+.q-login-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Dropdown & Modal panel entrance animations */
+@keyframes qDropdownReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.q-dropdown-reveal {
+  animation: qDropdownReveal 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes qDrawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.q-drawer-enter {
+  animation: qDrawerSlideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes qModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes qModalDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.q-modal-backdrop {
+  animation: qModalFadeIn 0.22s ease forwards;
+}
+.q-modal-dialog {
+  animation: qModalDialogIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hero initial subtle editorial entrance */
+@keyframes qHeroUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.q-hero-stagger-1 {
+  animation: qHeroUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+.q-hero-stagger-2 {
+  animation: qHeroUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.q-hero-stagger-3 {
+  animation: qHeroUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Scroll-reveal transition for homepage sections */
+.q-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.q-reveal.q-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Quintessentially underline inputs with shrinking focus placeholder */
+.q-underline-input::placeholder {
+  position: relative;
+  font-size: 14px;
+  top: 2px;
+  transition: all 0.3s ease-in-out;
+}
+.q-underline-input:focus::placeholder {
+  font-size: 10px;
+  top: -17px;
+}
+
+/* Custom select underline + animated chevron */
+.q-select-wrapper {
+  position: relative;
+}
+.q-select-wrapper select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 28px;
+}
+.q-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 4px);
+  width: 7px;
+  height: 7px;
+  display: block;
+  border-right: 2px solid #666666;
+  border-bottom: 2px solid #666666;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+  pointer-events: none;
+}
+.q-select-wrapper.q-select-dark::after {
+  border-right-color: #AFAFAF;
+  border-bottom-color: #AFAFAF;
+}
+.q-select-wrapper:focus-within::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+
+/* Circular checkbox with smooth inner-dot hover & checked fade */
+.q-circle-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #AFAFAF;
+  border-radius: 50%;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+.q-circle-checkbox::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #AFAFAF;
+  opacity: 0;
+  transition: all 0.3s ease-in-out;
+}
+.q-circle-checkbox:hover::after {
+  opacity: 1;
+}
+.q-circle-checkbox:checked::after {
+  background: #666666;
+  opacity: 1;
+}
+.q-circle-checkbox.q-circle-checkbox-dark:checked::after {
+  background: #E5E5E5;
+  opacity: 1;
+}
+
+/* Dot flashing loader matching quintessentially.com submit processing state */
+.dot-flashing {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 5px;
+  background-color: #191919;
+  color: #191919;
+  animation: dot-flashing 0.5s infinite linear alternate;
+  animation-delay: 0.25s;
+}
+.dot-flashing::before,
+.dot-flashing::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 5px;
+  background-color: #191919;
+  color: #191919;
+}
+.dot-flashing::before {
+  left: -14px;
+  animation: dot-flashing 0.5s infinite alternate;
+  animation-delay: 0s;
+}
+.dot-flashing::after {
+  left: 14px;
+  animation: dot-flashing 0.5s infinite alternate;
+  animation-delay: 0.5s;
+}
+.dot-flashing.light,
+.dot-flashing.light::before,
+.dot-flashing.light::after {
+  background-color: #E5E5E5;
+  color: #E5E5E5;
+  animation: dot-flashing-light 0.5s infinite alternate;
+}
+.dot-flashing.light {
+  animation-delay: 0.25s;
+}
+.dot-flashing.light::before {
+  animation-delay: 0s;
+}
+.dot-flashing.light::after {
+  animation-delay: 0.5s;
+}
+@keyframes dot-flashing {
+  0% {
+    background-color: #191919;
+  }
+  50%,
+  100% {
+    background-color: rgba(25, 25, 25, 0.2);
+  }
+}
+@keyframes dot-flashing-light {
+  0% {
+    background-color: #E5E5E5;
+  }
+  50%,
+  100% {
+    background-color: rgba(229, 229, 229, 0.2);
+  }
+}
